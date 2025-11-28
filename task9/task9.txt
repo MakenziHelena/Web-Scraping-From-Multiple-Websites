@@ -1,0 +1,48 @@
+I'm building a high-quality list of small contractors/tradespeople in Orange County, California for a contractor-to-contractor referral network. We're launching something built BY tradespeople FOR tradespeople — not another platform that wastes contractors' time with unqualified leads.
+
+Any city in Orange County is fine, and if they happen to be cross-listed in other Southern California cities, that is fine as well. I want to keep the trades limited for the first batch but will expand later.
+
+Target: 100 high-quality contacts to start
+
+What You'll Do:
+Scrape Orange County, California contractors contact information into workbook csv format. Scrape contractors in OC across specific trades only:
+Plumbers, Electricians, Roofers, and HVAC (Heating and Cooling).
+
+Pull data from Yelp or Thumbtack profiles.
+Visit linked websites or search Google for results or any other method to find a real email address.
+
+Important: I already have access to ZoomInfo, LinkedIn Sales Navigator, and Apollo.ai. These tools are useless for this type of contractor — they miss or misclassify the small, local operators I’m targeting. Don't use them. This project requires manual enrichment from Yelp, Thumbtack, websites, and public info only.
+
+GOOD FITS: Local contractors like "Mike's Plumbing," "OC Electric Solutions," or "Sunshine HVAC" — especially if they're paying for Thumbtack Pro or Yelp ads (shows they're actively seeking business). I am looking for businesses that are either sole-owner or less than 5 employees.
+
+BAD FITS: Large franchises (Roto-Rooter, Mr. Rooter), national chains, or companies with 10+ employees listed.
+
+Tag each email by quality:
+Tier 1: Owner/personal email (john@, Gmail with name, etc.)
+Tier 2: Generic but working (info@, contact@)
+Exclude from list if: No email or just a contact form
+
+Deliverable Format:
+One Google Sheet or CSV with:
+Business Name
+Trade
+Email
+Tier (1 or 2)
+Phone
+Website (if available)
+Yelp/Thumbtack profile link
+Instagram Profile
+"Sponsored" status (Yes/No)
+City (must be in Orange County or LA)
+
+Milestone Structure:
+
+First 50 contacts for review and feedback
+Remaining 50 after approval of initial batch
+Quality Matters:
+All emails will be verified with Emailable for deliverability.
+I won't pay for bounces, filler, or "close enough" leads
+You don't need 100 fast — you need 100 correct
+
+No acceptance of contacts that bounce or don't meet criteria.
+

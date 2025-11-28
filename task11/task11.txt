@@ -1,0 +1,100 @@
+We need to research the delivery coverage of four different German online grocery stores.
+
+Project Scope:
+Identify in which postal codes (PLZ) the selected supermarkets are present (delivery).
+
+Determine which postal codes they deliver to.
+
+Evaluate all postal codes in Germany (i.e., ensure full national coverage in the research).
+
+Provide us with a maintainable and reusable script (ideally in Python or a similar language) that:
+
+Can be run regularly.
+
+Allows us to update or expand the list of supermarkets in the future.
+
+Outputs structured data (e.g. CSV or JSON).
+
+The following online grocery stores should be taken into account:
+Flink: https://www.goflink.com/shop/de-DE/
+Knuspr: https://www.knuspr.de/
+PicNic: https://picnic.app/de/alle-orte/
+REWE: https://shop.rewe.de/
+
+Read task summary
+The client needs a maintainable, reusable process (ideally a Python script) that determines which German postal codes (PLZ) are served by four online grocery stores—Flink, Knuspr, Picnic, and REWE—and produces the results in a structured file (CSV or JSON). The solution must cover every German postal code and be easy to rerun and extend to new supermarkets in the future.
+
+
+Collect authoritative list of all German postal codes
+Download a current, complete list of German PLZs (e.g., from the open-source dataset “OpenGeoDB – PLZ” or the Bundesnetzagentur ZIP file).
+Save the list locally as german_plz.csv (single column plz).
+Quickly eyeball a few sample rows to confirm the file contains only 5-digit numeric codes and no blanks/duplicates.
+
+Investigate delivery-area data source for each supermarket
+For each store:
+
+Flink
+• Open https://www.goflink.com/shop/de-DE/, pick any location prompt, then open your browser’s developer tools → Network tab.
+• Enter a PLZ in the on-site postcode checker; look for an API call (usually GET …/availability?postalCode=12345).
+• Note full request URL, mandatory headers, and success/fail response pattern (e.g., JSON key isOrderable).
+
+REWE
+• Go to https://shop.rewe.de/.
+• Perform the same PLZ availability check, capture the API endpoint (typically https://shop.rewe.de/api/v3/stores?zipCode=12345).
+• Note how to determine “delivers” (e.g., non-empty stores array).
+
+Knuspr
+• Website lists served cities directly at https://www.knuspr.de/. Click “Liefergebiet anzeigen”.
+• Copy the displayed PLZ list manually or inspect underlying JSON file; save to knuspr_plz.csv.
+
+Picnic
+• Their landing page https://picnic.app/de/alle-orte/ reveals an embedded list of towns/PLZ. View page source, search for “postal_code” or inspect a downloaded locations.json.
+• Copy resulting PLZ list to picnic_plz.csv.
+
+
+Draft modular Python script skeleton via ChatGPT (no local execution required)
+Use ChatGPT (or another assistant with code generation) to produce a single file delivery_coverage.py with the structure below:
+
+import requests, csv, json, time
+Load master PLZ list.
+For each store, encapsulate logic in its own function (e.g., def flink_delivers(plz): …).
+• Flink & REWE functions perform live API calls (include retries and polite time.sleep(0.2)).
+• Knuspr & Picnic functions load in-script static PLZ sets from the CSVs obtained in Step 2.
+Main loop iterates through every PLZ, populates a dictionary {plz, flink, knuspr, picnic, rewe}.
+Write results to delivery_coverage.csv.
+Provide clear if __name__ == "__main__" block so future users can simply run python delivery_coverage.py.
+Add comments explaining how to add a new supermarket (template function, update header list, etc.).
+Request the full code from ChatGPT, review for readability, docstrings, and usage examples.
+
+Create concise README for future runs and extensions
+Draft README.md containing:
+• Purpose of the project.
+• Required Python packages (requests).
+• How to run: python delivery_coverage.py > delivery.log.
+• How to add another supermarket (reference the modular function pattern).
+• Expected output files and their columns.
+• Troubleshooting tips (rate-limit pauses, 4xx errors, where to update headers/cookies).
+
+
+Arrange execution of the script and collect output
+Because you personally do not code/run scripts, do one of the following:
+• Ask an internal colleague who can execute Python, or
+• Use ChatGPT’s Code Interpreter (or a similar hosted Jupyter environment) to upload delivery_coverage.py, the two static PLZ CSVs, and german_plz.csv, then run the script.
+Capture the resulting delivery_coverage.csv and download it locally.
+
+
+Spot-check and validate results
+Randomly choose 15–20 PLZs covering large cities, mid-size towns, and rural areas.
+Manually visit each supermarket’s postcode checker on its website and confirm the script’s True/False output.
+If discrepancies occur, revisit the corresponding function: check if API changed, if headers/cookies are missing, or if the store’s PLZ list was copied incorrectly.
+Once adequacy confirmed (≤5 % error on sample), deem dataset reliable.
+
+Package final deliverables
+Create a deliverables folder containing:
+• delivery_coverage.py
+• README.md
+• german_plz.csv (master list)
+• knuspr_plz.csv, picnic_plz.csv
+• Final delivery_coverage.csv
+• A short memo (PDF or TXT) summarising methodology, date of data retrieval, and verification results.
+Share the folder (e.g., zipped or via cloud link) with the client.

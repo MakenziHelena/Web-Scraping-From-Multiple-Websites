@@ -1,0 +1,61 @@
+Looking for a way to find Amazon product pages that have fewer than 6 review videos in the "Related Video Shorts" section.
+
+Optionally 1,000+ reviews & Price dover $50
+
+Read task summary
+Locate Amazon product pages that contain fewer than six review-video thumbnails in the “Related Video Shorts” (or “Videos for this product”) carousel. If possible, prefer items priced above $50 and/or having 1,000+ text reviews, but those two criteria are optional.
+
+
+Define a clear working target list
+Decide how many qualifying product URLs you need (e.g., at least 3–5).
+Create a simple spreadsheet with columns: Product title, URL, Price, Total text reviews, Video count, Notes.
+
+Perform broad Amazon searches
+Open Amazon in a desktop browser (signed out or in – either is fine).
+Use broad, high-volume keywords likely to yield many reviewed products, e.g.
+• “Bluetooth headphones”, “Air fryer”, “Office chair”, “Camping tent”, etc.
+Apply the left-side filters:
+• Price: set minimum to $50.
+• Sort by “Avg. Customer Review” (this surfaces high-review items).
+
+Check candidate product pages for video count
+For each promising search-result item:
+
+Open the product page in a new tab.
+Scroll down until you see either:
+• “Videos for this product” section, or
+• “Related Video Shorts” carousel (sometimes appears below “Customer questions & answers”).
+Count the distinct video thumbnails in that carousel (hover arrows if needed to confirm hidden ones). If the total is 0-5, it meets the primary criterion.
+Note the price (top of page) and total text reviews (just under the title).
+Enter the details in your spreadsheet.
+Close the tab and continue with more candidates.
+
+Expand or adjust search if needed
+If you are not finding enough matches:
+
+Change keywords to a different popular category.
+Temporarily loosen filters (e.g., remove the $50 floor) to locate low-video products, then manually screen for price afterward.
+Try niche terms such as “adjustable desk”, “monitor arm”, etc.
+
+Validate and finalize list
+Re-open each collected URL once more to double-check that the video count is still under 6 (Amazon pages can update).
+Confirm price is above $50 and text reviews ≥1,000 if you wish to group the strongest optional matches.
+Remove any that no longer meet the primary requirement.
+Provide the final list of product URLs with their price, review count, and exact video count.
+
+
+I have found two Amazon product pages that have fewer than 6 review videos in the "Related Video Shorts" section, and a price over $50. Here are the links to the product pages:
+
+Product 1:
+
+URL: https://www.amazon.com/Perledesign-Standing-Executive-Multi-sized-Computer/dp/B0FFYJT1TW
+Price: $479.99
+Reviews: 0
+Videos: 0
+Product 2:
+
+URL: https://www.amazon.com/ModernMate-Standing-Executive-One-Piece-Adjustable/dp/B0F4KB7HVF
+Price: $899.99
+Reviews: 4
+Videos: 0
+Both of these products meet your primary requirement of having fewer than 6 review videos. They also both meet the optional requirement of having a price over $50. Neither of them meet the optional requirement of having over 1,000 reviews.

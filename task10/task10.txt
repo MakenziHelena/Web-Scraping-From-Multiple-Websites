@@ -1,0 +1,69 @@
+Sarsa algo needs to be implemented from scratch in python in a simple way
+
+Read task summary
+Create a simple, self-contained Python file (sarsa.py) that demonstrates the SARSA reinforcement-learning algorithm without relying on any third-party libraries. The script should include:
+• A minimal GridWorld (or similarly small) environment implemented with basic Python lists/dicts.
+• The SARSA training loop (state–action → reward → next-state, next-action update) with an ε-greedy exploration policy.
+• Enough printouts or comments so a non-coder can follow what happens during training and see the agent learn.
+The human expert must write the code and make sure it runs with nothing but the standard Python interpreter, then confirm it behaves sensibly (e.g., episode returns improve over time).
+
+
+Outline the program structure and key variables
+On paper or a scratch document, sketch the program sections you need:
+• Environment class (GridWorld)
+• SARSA agent class (SARSAAgent)
+• Training loop in main()
+Decide grid size (e.g., 4×4), terminal state(s), rewards (+1 for goal, −1 for falling in hole or max-steps reached, 0 otherwise).
+List key variables: Q table (nested dict {state: {action: value}}), learning rate α, discount γ, exploration rate ε, number of episodes, max steps per episode.
+Keep the outline handy while coding so every piece has a clear purpose.
+
+Implement a minimal GridWorld environment
+Open a blank sarsa.py file.
+Write a class GridWorld: with
+• __init__(self, width, height, start, goal, holes=None)
+• reset() returns the starting state.
+• step(action) where action ∈ {0: up, 1: right, 2: down, 3: left} updates the agent’s position, returns (next_state, reward, done).
+Use simple tuples for states (row, col).
+Add boundary checks so the agent stays on the grid.
+Use only built-in Python (no NumPy).
+
+Code the SARSA agent (policy + update rule)
+Define class SARSAAgent:
+• Store α, γ, ε and possible actions [0,1,2,3].
+• Initialize an empty dict self.Q = {}.
+Implement helper methods:
+• _ensure_state_exists(state) that inserts zero-valued Q-entries for unseen states.
+• choose_action(state) that returns an ε-greedy action (random with prob ε; otherwise arg-max action).
+• update(state, action, reward, next_state, next_action) implementing SARSA:
+Q[s][a] += α * (reward + γ * Q[next_s][next_a] - Q[s][a]).
+Keep code heavily commented for clarity.
+
+Write the main training loop
+Inside if __name__ == "__main__": create environment and agent instances.
+For each episode (e.g., 500–1000):
+• state = env.reset()
+• action = agent.choose_action(state)
+• Loop for step in range(max_steps):
+a. next_state, reward, done = env.step(action)
+b. next_action = agent.choose_action(next_state)
+c. agent.update(state, action, reward, next_state, next_action)
+d. state, action = next_state, next_action
+e. Break if done.
+After each episode, print episode number and total reward so you can observe learning progress.
+
+Add simple evaluation/visualization prints
+After training, run one or two episodes with ε = 0 (greedy) and print the path taken state-by-state.
+Optionally, display final Q-values for each state-action pair in a neat table using print().
+This helps confirm that the policy is sensible (agent heads toward the goal, avoids holes).
+
+Comment, tidy, and save the file
+At the top of sarsa.py, add a docstring explaining purpose, usage, and key parameters users can tweak.
+Ensure every class and critical line has clear comments, especially the SARSA update.
+Save the file and keep a backup copy.
+
+Manually verify that the script runs and shows learning
+Run python sarsa.py in a terminal.
+Confirm there are no import errors (should only use built-ins) and training proceeds.
+Watch episode reward printouts; they should trend upward or stabilize near optimal after many episodes.
+Review the greedy evaluation run—agent path should reach the goal reliably.
+If behavior looks odd (rewards don’t improve, random wandering), revisit earlier steps, check the SARSA update formula, action selection, or environment rewards.

@@ -1,0 +1,41 @@
+I require a clean, well-structured dataset of historical stock performance for a list of major companies for a financial analysis project.
+
+Objective:
+Collect five years of specific monthly historical stock data for the 20 tickers listed below and deliver the complete dataset in a single spreadsheet.
+
+Deliverable Requirements:
+File Format: Google Sheets.
+Data Scope:
+Time Period: June 2020 - June 2025.
+Frequency: Data must be for the first trading day of each month within the specified time period.
+Formatting: All dates must be in a proper, sortable date format (e.g., YYYY-MM-DD).
+
+Required Data Columns:
+The Google Sheet must contain the following five columns:
+Ticker Symbol
+Date (First trading day of the month)
+Opening Price
+Closing Price
+Trading Volume
+
+Stock Tickers for Analysis:
+AAPL (Apple Inc.)
+MSFT (Microsoft Corporation)
+GOOGL (Alphabet Inc.)
+AMZN (Amazon.com Inc.)
+TSLA (Tesla Inc.)
+META (Meta Platforms Inc.)
+NVDA (NVIDIA Corporation)
+JPM (JPMorgan Chase & Co.)
+JNJ (Johnson & Johnson)
+V (Visa Inc.)
+PG (Procter & Gamble Co.)
+UNH (UnitedHealth Group Inc.)
+HD (Home Depot Inc.)
+MA (Mastercard Inc.)
+PFE (Pfizer Inc.)
+BAC (Bank of America Corp.)
+DIS (Walt Disney Co.)
+ADBE (Adobe Inc.)
+CRM (Salesforce Inc.)
+NFLX (Netflix Inc.)

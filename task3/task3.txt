@@ -1,0 +1,48 @@
+I want you to scrape this directory: https://www.enfsolar.com/directory/installer/United%20States?page=1
+
+84 pages. I want the company domains of each entry as well. That's the most important metric.
+
+
+Summary:
+
+Compile a complete list of website domains for every solar installer listed on the ENF Solar U.S. installer directory (84 pages in total). The end-product is a text or spreadsheet file containing one cleaned domain per line (or row).
+
+In Excel, Google Sheets, or another spreadsheet tool, create three columns: A) “Company name”, B) “Domain”, C) “Page #”.
+Freeze the header row so it remains visible while scrolling.
+Save the file with a clear name such as ENF_US_Installer_Domains.xlsx.
+
+Open and review page structure
+
+Navigate to page 1 of the directory: https://www.enfsolar.com/directory/installer/United%20States?page=1
+Note how many company cards appear per page (usually 20) and confirm the pagination control shows 84 total pages.
+Locate where the installer’s website appears. If the domain is visible on the list view, you can copy directly; otherwise, click the installer’s name to open its profile in a new tab and find the “Website” field there.
+
+Collect domains page-by-page
+
+For each of the 84 pages:
+
+Change the page number in the URL or use the pagination arrows to move to the next page. (e.g., …?page=2, …?page=3, etc.).
+For every installer card on the current page:
+a. Copy the company name.
+b. Copy the website URL. If only a full URL is shown, paste it into the sheet, then remove http://, https://, and any trailing slashes so only the bare domain (e.g., abcsolar.com) remains.
+c. Enter the directory page number in column C.
+Mark the sheet row-by-row completion (e.g., colour-code) so you can see progress.
+Tip: Open a handful of installer profiles in new background tabs at once to speed up copying, then close them as you finish.
+
+Deduplicate and clean the domain list
+
+When all 84 pages are processed, use the spreadsheet’s built-in duplicate-removal tool (Data ➜ Remove duplicates in Excel / Sheets) on the Domain column.
+Quickly scan for obvious typos (e.g., spaces, commas instead of periods) and correct them.
+Delete the Page # column if the user only wants the raw list.
+
+Quality check against directory counts
+
+Note the total number of installer cards shown on the site (page count × cards per page). Compare that to the number of rows you have before de-duplication; the figures should match.
+Spot-check 10–15 random installers: click their directory profile again and ensure the domain you recorded is exactly what the site lists.
+If any discrepancies are found, fix them and consider re-checking a second random sample.
+
+Export and deliver the final file
+
+Copy only the Domain column into a new sheet or plain-text document if the user prefers one domain per line.
+Save the file as company_domains.txt (plain text) or company_domains.csv as desired.
+Provide the file to the requester and mention the total count of unique domains collected.

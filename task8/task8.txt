@@ -1,0 +1,55 @@
+I need to email addresses scraped for all F45 Training locations worldwide.
+According to Google, there should be about 1,600
+
+Read task summary
+The user needs a complete, up-to-date list of business-contact email addresses for every F45 Training studio worldwide (≈1,600 locations). The deliverable is a spreadsheet that pairs each studio’s name and address with its verified email address, plus a source link for reference.
+
+
+Generate a master list of all F45 Training studios
+Open the official F45 studio locator: https://f45training.com/studio-locations/.
+Use the built-in country filter to reveal every studio. Scroll to the bottom of each country list until no new studios load.
+Copy each studio’s name, street address, city/state, and country into a spreadsheet (Excel/Google Sheets).
+• If manual copy-pasting feels slow, install a free Chrome extension such as “Instant Data Scraper” (Chrome Web Store) and run it on each country list; export to CSV and merge results.
+Supplement with a Google Maps keyword search (“F45 Training”) to catch any newly opened studios not yet on the official list. The “Export Google Maps Places” extension can capture results; otherwise copy manually.
+Consolidate all rows into one sheet called “Master list (no email yet)”. Aim for ≈1,600 unique rows.
+
+Deduplicate and standardize the master list
+Use the spreadsheet’s built-in “Remove Duplicates” (Excel) or “Data > Data cleanup > Remove duplicates” (Google Sheets) on studio name + address columns.
+Standardize country names (e.g., “USA” → “United States”) and split address components into separate columns if needed (street | city | state | postal code | country).
+
+Collect the contact email address for each studio
+For every studio row:
+
+Click the studio link provided by the locator (or Google Maps “Website” link). Most locations have an F45 sub-domain like f45training.com/<studio>.
+On the studio site, navigate to “Contact”, “About”, or the footer to locate the email address (often in the format info@f45training.com or [city]@f45training.com).
+If no email appears:
+• Run a Google query "F45 [City/Studio] email" or "F45 [City] contact".
+• Check social pages (Facebook ‘About’, Instagram bio) for an email button.
+• If still missing, leave the email cell blank and add “Not found” in a Notes column so you can revisit later if time allows.
+Record the email in a new “Email” column and paste the exact page URL where you found it into a “Source URL” column.
+
+Validate and clean the email column
+Run the spreadsheet’s built-in email-validation rule (Google Sheets: Data → Data validation → Text is valid email) or spot-check with a regex search @.*\. to catch typos.
+Remove obvious duplicates (same email used by multiple rows) and flag group addresses that cover multiple studios so you can decide whether to keep or annotate them.
+Randomly sample 25–50 rows: click the Source URL and confirm the email still matches your entry.
+
+Assess coverage and fill critical gaps
+Compare your total rows with email present against the master-list count.
+If coverage is below ~90 %, prioritise large countries (USA, Australia, UK, Canada) and any blank entries by repeating Step 3’s search techniques.
+If an email truly does not exist online, add “No public email” to the Notes column so the client knows you checked.
+
+Prepare and deliver the final spreadsheet
+Rename tabs:
+• “F45 Emails – Final” (cleaned list)
+• “Master list (raw)” (optional, original scrape)
+Include columns: Studio Name | Street Address | City | State/Province | Country | Email Address | Source URL | Notes.
+Save to both Excel (.xlsx) and CSV formats.
+Add a short cover note summarising:
+• Total studios identified
+• Emails found vs. missing (numbers & %)
+• Any patterns or difficulties encountered.
+Send the files to the requester.
+
+
+
+https://f45training.com/f45-studios/

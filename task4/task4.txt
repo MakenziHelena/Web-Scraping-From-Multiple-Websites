@@ -1,0 +1,62 @@
+I need someone to scrape this website:
+https://www.myfootdr.com.au/our-clinics/
+
+You need to go into every region and then into every clinic and the scrape the below information into an excel for me?
+Clinic Page example: https://www.myfootdr.com.au/our-clinics/albany-creek-allsports-podiatry/
+
+Example of Info needed based on the clinic above:
+Name of Clinic:
+Address:
+Email:
+Phone:
+Services:
+
+Read task summary
+The user needs a complete Excel spreadsheet listing every "My FootDr" clinic in Australia. For each clinic you must visit its individual web page, then record: 1) Clinic name, 2) Address, 3) Email, 4) Phone, and 5) Services offered.
+
+
+Create a blank spreadsheet with the required column headers
+Open Microsoft Excel (or Google Sheets). Create columns in this exact order and wording so later copy-pasting stays consistent:
+
+Name of Clinic
+Address
+Email
+Phone
+Services
+Save the file immediately as myfootdr_clinics.xlsx (or in Google Sheets name it the same and download as Excel at the end).
+
+Generate the full list of clinic page URLs
+Open the master locations page: https://www.myfootdr.com.au/our-clinics/
+You will see state or region accordions (e.g., QLD, NSW, etc.). Click each accordion so the clinic names become visible.
+Right-click each clinic name and choose “Open link in new tab.” (Do this for every clinic under every state.)
+When finished, you should have a browser window filled with tabs—each tab is one clinic page to harvest.
+Tip: Keep the master list page open in its own tab so you can track which clinics you have already opened.
+
+Extract and record details from each clinic page
+For every clinic tab you opened:
+
+Identify the Name of Clinic – it is usually the main heading (H1) at the top of the page.
+Find the Address – normally located near the top under the heading or in a sidebar box titled “Clinic Details.” Copy the full street address including suburb, state, and postcode.
+Locate the Phone – appears next to a phone icon or labelled "Phone:". Copy exactly as displayed (include spaces for readability).
+Find the Email – look for a mail-to link, an envelope icon, or text like "Email us". Hover if necessary; right-click and copy the email address. If no dedicated email appears, leave the cell blank (do NOT invent one).
+Capture the Services list – scroll until you see a section titled "Services" or "Our services include". Copy each service name; paste into the spreadsheet cell separated by semicolons (e.g., "Sports Podiatry; Diabetic Foot Care; Orthotics").
+Paste each piece of information into the corresponding row in the spreadsheet.
+Close the tab once the row is completed to keep visual track of progress.
+
+Check for missing or inconsistent data
+When all clinics are entered, sort/filter the spreadsheet to look for blank cells in any column.
+Re-visit those specific clinic pages (use browser history or the master list) to see if the missing data actually exists—sometimes it is buried lower down the page.
+Standardise formatting:
+• Ensure addresses all follow the same pattern (street, suburb STATE POSTCODE).
+• Convert phone numbers to a consistent format (e.g., (07) 1234 5678).
+• Use sentence case for services and separate them with semicolons.
+Save your work.
+
+Cross-verify count of clinics
+Back on the master locations page, count how many clinic links appear in total (you can quickly copy them into a temporary list or rely on the site’s count if displayed). Confirm your spreadsheet contains the same number of rows (minus the header). If the numbers differ, investigate which clinic(s) you missed and add them.
+
+
+Final quality check and delivery
+Spot-check 5–10 random rows: click the corresponding clinic pages and compare each field to ensure accuracy.
+Run a quick spell-check in Excel.
+Save the final file once more as myfootdr_clinics.xlsx and deliver it to the requester.

@@ -1,0 +1,82 @@
+Here is the task I need done:
+
+Go to the ICML 2025 website, papers page and switch to "detail" view: https://icml.cc/virtual/2025/papers.html?layout=detail
+
+Download that content fully and create a tab-separated file with the following format:
+
+Paper Name\tFirst Author\tURL(underlying the clickable name)\tDescription (under the table)\tAuthor #2\tAuthor #3 etc. - all authors except or the first one, separated by the tab
+
+Create another tab-separated file, where on each line for each first author you list (tab-separated) article names
+First Author\tTotal number of papers that person is the first author in\tPaper #1\tPaper#2...
+
+Same thing as #3, but for all the authors: articles that person is author in any position
+Author\tTotal number of papers that person is the first author in\tPaper #1\tPaper#2...
+
+
+
+Read task summary
+You need to capture all paper listings from the ICML 2025 papers page in “detail” view and create three tab-separated files (TSVs):
+
+A master file listing each paper’s title, first author, URL, description, and the remaining authors.
+A summary file that, for every first author, lists how many papers they are first author on and the titles of those papers.
+A summary file that, for every author (regardless of position), lists how many papers they appear on and the titles of those papers.
+
+Load and fully expand the ICML 2025 “detail” papers page
+Open the link: https://icml.cc/virtual/2025/papers.html?layout=detail
+If the site shows only a portion at first, slowly scroll to the very bottom until no new papers appear (some conference sites lazy-load entries).
+Confirm that every paper entry is visible (rough count against the number advertised on the page header, if shown).
+
+Save or copy the complete HTML for offline processing
+Option A (preferred):
+• While the page is still fully expanded, press Ctrl+S (or “Save page as…” from the browser menu) and save as “Webpage, complete”.
+• Note the saved HTML file location.
+Option B (if “Save” strips dynamic entries):
+• Right-click within the list → Inspect → In DevTools, find the parent <div> that encloses all paper rows (often has id like papers or similar).
+• Right-click that node → Copy → Copy outerHTML and paste into a blank text file (e.g., papers_raw.html). Save.
+
+
+Extract raw data into a spreadsheet-friendly table
+Open the saved HTML file in a browser, then select all (Ctrl+A) and copy.
+Open a blank Excel or Google Sheets sheet and paste. The browser will usually place each table row into one spreadsheet row.
+Inspect a few rows: you should see Title (as a clickable link), list of authors, and description in separate columns or lines. If the paste collapses everything into one column, instead use an online converter:
+• Go to TableConvert – HTML → CSV/TSV
+• Upload or paste the raw HTML and export as TSV, then load that TSV into Excel/Sheets.
+
+Clean and structure columns for the master TSV
+Goal columns: Title | First Author | URL | Description | Author 2 | Author 3 …
+
+Separate the hyperlink’s display text (Title) and its URL:
+• In Excel, right-click the cell → ‘Edit Hyperlink’ → copy the URL to a new column.
+• Use =HYPERLINK() or text functions to extract in bulk, or do a small VBA macro if comfortable; otherwise, copy manually.
+Split the Authors cell:
+• Authors are typically comma-separated. Use “Text to Columns” (delimiter ,) to spread them across columns.
+• Trim spaces with the TRIM() function.
+Move the first author to its own dedicated column and keep the remaining author columns in the same order.
+Ensure Description sits in its own column (may require deleting line breaks inside cells: Ctrl+H → find Alt+Enter (^J) → replace with space).
+Once the sheet looks correct, ‘Save As…’ → choose “Tab Delimited (UTF-8)” and name it icml2025_papers_master.tsv.
+
+Generate first-author summary TSV
+In a new sheet, copy the First Author and Title columns from the master file.
+Use a Pivot Table (Insert → Pivot Table):
+• Rows: First Author
+• Values: Title (set to ‘Count’ to get total papers)
+• Add Title again to “Values” but set to ‘Concat’ / ‘TextJoin’ (Sheets: use =TEXTJOIN("\t",TRUE, FILTER(…))). If TextJoin isn’t built-in, manually concatenate via script or:
+a) For each author, use =TEXTJOIN("\t", TRUE, IF($A$2:$A$N=author_cell, $B$2:$B$N, "")) (array formula).
+Copy the resulting table and use ‘Paste values’ to freeze results.
+Save as icml2025_first_authors.tsv (Tab Delimited).
+
+Generate all-author summary TSV
+From the master sheet, create a new sheet that stacks all author columns into one column:
+• Copy each author column under the previous one to create a long two-column list (Author, Title). Remove empty cells.
+Build another Pivot Table:
+• Rows: Author
+• Values: Title (Count).
+• Use the same TEXTJOIN approach to list titles.
+Paste the pivot results as values, clean any blank author names.
+Save as icml2025_all_authors.tsv.
+
+Spot-check and final verification
+Open each TSV in a plain-text editor to ensure tab separation and UTF-8 characters are intact.
+Pick three random papers; confirm their row shows correct URL, description, and all authors.
+Search for a prolific author (e.g., someone appearing multiple times) and confirm their counts and paper list match the master sheet.
+If any issues are found, correct and re-export the affected file(s).
